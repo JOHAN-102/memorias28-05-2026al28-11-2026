@@ -1,0 +1,10 @@
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}}),{threshold:.12});
+$$('section').forEach(e=>e.classList.add('reveal'));$$('.reveal').forEach(e=>observer.observe(e));
+// Coloca foto-1.jpg ... foto-6.jpg dentro de assets/ para sustituir los espacios de muestra.
+$$('[data-photo]').forEach(el=>{const im=new Image();im.onload=()=>{el.style.backgroundImage=`url("assets/${el.dataset.photo}")`;el.classList.add('hasPhoto')};im.src=`assets/${el.dataset.photo}`});
+const music=$('#music'),musicBtn=$('#musicBtn');musicBtn.addEventListener('click',async()=>{if(music.paused){try{await music.play();musicBtn.textContent='Ⅱ Pausar música'}catch{musicBtn.textContent='Añade musica.mp3'}}else{music.pause();musicBtn.textContent='♫ Música'}});
+$$('.reason').forEach(c=>c.addEventListener('click',()=>c.classList.toggle('open')));
+const letter=$('#letter');$('#openLetter').addEventListener('click',()=>{ $('#openLetter').classList.add('open');letter.showModal();hearts(12)});$('.close',letter).addEventListener('click',()=>letter.close());letter.addEventListener('click',e=>{if(e.target===letter)letter.close()});
+const lightbox=$('#lightbox');$$('.gallery button').forEach(b=>b.addEventListener('click',()=>{const f=b.dataset.photo;$('.largePhoto',lightbox).style.backgroundImage=`url("assets/${f}")`;$('#lightbox p').textContent=b.dataset.caption||'';lightbox.showModal()}));$('.close',lightbox).addEventListener('click',()=>lightbox.close());lightbox.addEventListener('click',e=>{if(e.target===lightbox)lightbox.close()});
+function hearts(n=4){for(let i=0;i<n;i++){const h=document.createElement('span');h.className='heart';h.textContent=Math.random()>.5?'♡':'✦';h.style.left=(40+Math.random()*20)+'vw';h.style.top=(45+Math.random()*15)+'vh';h.style.animationDelay=(Math.random()*.5)+'s';document.body.append(h);setTimeout(()=>h.remove(),3200)}}document.addEventListener('click',e=>{if(e.target.closest('button'))hearts(3)});
